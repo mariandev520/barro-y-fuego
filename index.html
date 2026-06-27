@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barro & Fuego | Cerámica Artesanal</title>
+    <!-- Meta description for SEO -->
+    <meta name="description" content="Descubre Barro & Fuego, una tienda exclusiva de cerámica artesanal. Vajilla, tazas, jarrones y piezas únicas moldeadas a mano con amor y paciencia.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for elegant icons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="header" id="header">
+        <div class="nav-container container">
+            <a href="#" class="logo">
+                <span class="logo-accent">B</span>arro & <span class="logo-accent">F</span>uego
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li class="nav-item"><a href="#" class="nav-link active">Inicio</a></li>
+                    <li class="nav-item"><a href="#tienda" class="nav-link">Tienda</a></li>
+                    <li class="nav-item"><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                    <li class="nav-item"><a href="#proceso" class="nav-link">Proceso</a></li>
+                    <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+                <div class="nav-close" id="nav-close">
+                    <i class="bx bx-x"></i>
+                </div>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="nav-cart-btn" id="cart-shop-btn">
+                    <i class="bx bx-shopping-bag nav-icon"></i>
+                    <span class="cart-badge" id="cart-badge-count">0</span>
+                </div>
+                <div class="nav-toggle" id="nav-toggle">
+                    <i class="bx bx-grid-alt nav-icon"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+            <div class="hero-container container">
+                <div class="hero-content">
+                    <span class="hero-subtitle">Modelado a Mano & Horneado Lento</span>
+                    <h1 class="hero-title">Belleza imperfecta, <br>hecha para durar.</h1>
+                    <p class="hero-description">
+                        Colecciones exclusivas de cerámica utilitaria y decorativa que celebran el carácter único de la arcilla y el toque humano.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#tienda" class="btn btn-primary">Explorar Tienda</a>
+                        <a href="#nosotros" class="btn btn-outline">Nuestra Historia</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Bar -->
+        <section class="features container">
+            <div class="feature-item">
+                <i class="bx bx-wind feature-icon"></i>
+                <div>
+                    <h3 class="feature-title">100% Orgánico</h3>
+                    <p class="feature-text">Arcilla y esmaltes naturales libres de plomo.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="bx bx-shape-polygon feature-icon"></i>
+                <div>
+                    <h3 class="feature-title">Hecho a Mano</h3>
+                    <p class="feature-text">Cada pieza es única con detalles irrepetibles.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <i class="bx bx-package feature-icon"></i>
+                <div>
+                    <h3 class="feature-title">Envío Seguro</h3>
+                    <p class="feature-text">Embalaje ecológico y altamente protegido.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- E-commerce / Shop Section -->
+        <section class="shop section" id="tienda">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-subtitle">Nuestros Productos</span>
+                    <h2 class="section-title">Colección Singular</h2>
+                    <p class="section-description">Cada pieza pasa semanas entre el modelado, secado, horneado y esmaltado. Encuentra la ideal para tu hogar.</p>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="vajilla">Vajilla</button>
+                    <button class="filter-btn" data-filter="tazas">Tazas & Pocillos</button>
+                    <button class="filter-btn" data-filter="jarrones">Jarrones & Vasijas</button>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="products-grid" id="products-grid">
+                    <!-- Dynamic rendering in app.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section class="about section" id="nosotros">
+            <div class="about-container container grid">
+                <div class="about-data">
+                    <span class="section-subtitle">El Arte del Barro</span>
+                    <h2 class="section-title">Moldeando el silencio y la tierra</h2>
+                    <p class="about-description">
+                        Barro & Fuego nació del deseo de desacelerar nuestro ritmo de vida. En nuestro taller, la prisa no tiene cabida. Cada taza, plato o jarrón se crea mediante técnicas ancestrales de torno y modelado manual.
+                    </p>
+                    <p class="about-description">
+                        Creemos en el concepto japonés del <em>Wabi-Sabi</em>: encontrar belleza en la imperfección, la asimetría y el paso del tiempo. Por eso, no hay dos piezas exactamente iguales en nuestro catálogo.
+                    </p>
+                    
+                    <div class="about-details">
+                        <div class="about-detail-item">
+                            <span class="about-detail-number">1250°C</span>
+                            <span class="about-detail-text">Horneado de alta temperatura para mayor resistencia.</span>
+                        </div>
+                        <div class="about-detail-item">
+                            <span class="about-detail-number">30+</span>
+                            <span class="about-detail-text">Horas de trabajo artesanal invertidas en cada pieza.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-images">
+                    <div class="about-img-wrapper large-img">
+                        <img src="assets/hero-bg.jpg" alt="Taller de cerámica" class="about-img">
+                    </div>
+                    <div class="about-img-wrapper small-img">
+                        <img src="assets/vase-minimalist.jpg" alt="Proceso de torneado" class="about-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process / Video Section -->
+        <section class="process section" id="proceso">
+            <div class="container process-container grid">
+                <div class="process-data">
+                    <span class="section-subtitle">El Arte en Movimiento</span>
+                    <h2 class="section-title">El alma de la alfarería</h2>
+                    <p class="process-description">
+                        Crear cerámica es un diálogo silencioso entre la tierra, el agua y las manos. Mira en detalle cómo moldeamos cada pieza desde su centrado en el torno hasta el esmaltado final.
+                    </p>
+                    
+                    <div class="process-steps">
+                        <div class="step-card">
+                            <span class="step-num">01</span>
+                            <div class="step-info">
+                                <h3 class="step-title">Amasado y Centrado</h3>
+                                <p class="step-text">Eliminamos las burbujas de aire de la arcilla y la centramos con precisión milimétrica en el torno giratorio.</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-num">02</span>
+                            <div class="step-info">
+                                <h3 class="step-title">Apertura y Elevación</h3>
+                                <p class="step-text">Con presión uniforme, abrimos el núcleo del barro y elevamos las paredes para dar los primeros contornos.</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-num">03</span>
+                            <div class="step-info">
+                                <h3 class="step-title">Retorneado y Textura</h3>
+                                <p class="step-text">Una vez seca (dureza de cuero), pulimos la base de la pieza y añadimos texturas exclusivas o grabados.</p>
+                            </div>
+                        </div>
+                        <div class="step-card">
+                            <span class="step-num">04</span>
+                            <div class="step-info">
+                                <h3 class="step-title">Horneado y Esmaltado</h3>
+                                <p class="step-text">Sometemos la pieza a una primera horneada (bizcocho), aplicamos esmaltes minerales y fundimos a 1250°C.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-video">
+                    <div class="video-wrapper">
+                        <iframe 
+                            src="https://www.youtube.com/embed/kYJ5o-v-y0I?si=Wp3f5zO8g_FwH76p" 
+                            title="Proceso de Cerámica Artesanal" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact section" id="contacto">
+            <div class="container contact-container grid">
+                <div class="contact-info">
+                    <span class="section-subtitle">¿Tienes Dudas?</span>
+                    <h2 class="section-title">Contáctanos o solicita encargos a medida</h2>
+                    <p class="contact-description">
+                        ¿Buscas una vajilla completa personalizada para tu restaurante o un regalo especial? Escríbenos y cocreemos algo juntos.
+                    </p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-card">
+                            <i class="bx bx-envelope contact-icon"></i>
+                            <h3 class="contact-card-title">Correo</h3>
+                            <span class="contact-card-data">hola@barroyfuego.com</span>
+                        </div>
+                        <div class="contact-card">
+                            <i class="bx bx-map contact-icon"></i>
+                            <h3 class="contact-card-title">Taller</h3>
+                            <span class="contact-card-data">Calle de la Arcilla 104, Barrio de los Artesanos</span>
+                        </div>
+                        <div class="contact-card">
+                            <i class="bx bx-time contact-icon"></i>
+                            <h3 class="contact-card-title">Horario</h3>
+                            <span class="contact-card-data">Lun - Vie: 10:00 - 18:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label for="form-name" class="form-label">Nombre Completo</label>
+                            <input type="text" id="form-name" class="form-input" required placeholder="Ej. Sofía Alarcón">
+                        </div>
+                        <div class="form-group">
+                            <label for="form-email" class="form-label">Correo Electrónico</label>
+                            <input type="email" id="form-email" class="form-input" required placeholder="Ej. sofia@ejemplo.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="form-subject" class="form-label">Asunto</label>
+                            <select id="form-subject" class="form-input">
+                                <option value="general">Consulta General</option>
+                                <option value="custom">Encargo a Medida (Vajillas)</option>
+                                <option value="shipping">Estado de Envío</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="form-message" class="form-label">Mensaje</label>
+                            <textarea id="form-message" cols="30" rows="5" class="form-input form-textarea" required placeholder="Cuéntanos qué tienes en mente..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container container grid">
+            <div class="footer-content">
+                <a href="#" class="footer-logo">Barro & Fuego</a>
+                <p class="footer-description">Honrando la materia y el tiempo a través de piezas de gres hechas con el alma.</p>
+                <div class="footer-social">
+                    <a href="#" class="footer-social-link"><i class="bx bxl-instagram"></i></a>
+                    <a href="#" class="footer-social-link"><i class="bx bxl-pinterest"></i></a>
+                    <a href="#" class="footer-social-link"><i class="bx bxl-facebook"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-content">
+                <h3 class="footer-title">Enlaces</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Inicio</a></li>
+                    <li><a href="#tienda" class="footer-link">Colección</a></li>
+                    <li><a href="#nosotros" class="footer-link">Nosotros</a></li>
+                    <li><a href="#proceso" class="footer-link">Proceso</a></li>
+                    <li><a href="#contacto" class="footer-link">Contacto</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-content">
+                <h3 class="footer-title">Colecciones</h3>
+                <ul class="footer-links">
+                    <li><a href="#tienda" class="footer-link">Vajilla de Gres</a></li>
+                    <li><a href="#tienda" class="footer-link">Jarrones Rústicos</a></li>
+                    <li><a href="#tienda" class="footer-link">Tazas de Autor</a></li>
+                    <li><a href="#tienda" class="footer-link">Ediciones Limitadas</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-content">
+                <h3 class="footer-title">Boletín</h3>
+                <p class="footer-subscribe-text">Suscríbete para recibir lanzamientos de nuevas colecciones y descuentos exclusivos.</p>
+                <form class="footer-subscribe-form" id="subscribe-form">
+                    <input type="email" class="footer-subscribe-input" required placeholder="Tu correo electrónico">
+                    <button type="submit" class="footer-subscribe-btn"><i class="bx bx-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-copy container">
+            <p>&#169; 2026 Barro & Fuego. Todos los derechos reservados.</p>
+            <p class="footer-author">Hecho con amor y arcilla.</p>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar (Slide-over) -->
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2 class="cart-title">Tu Carrito (<span id="cart-sidebar-count">0</span>)</h2>
+            <button class="cart-close" id="cart-close-btn"><i class="bx bx-x"></i></button>
+        </div>
+
+        <div class="cart-content" id="cart-items-container">
+            <!-- Dynamic cart items loaded in app.js -->
+            <!-- If empty, shows a nice empty state -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <div class="cart-summary-line">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="cart-summary-line">
+                    <span>Envío</span>
+                    <span class="shipping-highlight">Gratis</span>
+                </div>
+                <hr class="cart-divider">
+                <div class="cart-summary-line total-line">
+                    <span>Total</span>
+                    <span id="cart-total">$0.00</span>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-block btn-checkout" id="checkout-btn">Finalizar Compra</button>
+        </div>
+    </div>
+    
+    <!-- Cart overlay background -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close-btn"><i class="bx bx-x"></i></button>
+            <div class="modal-body grid" id="modal-body-content">
+                <!-- Rendered dynamically by app.js -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Success / Checkout Process Modal -->
+    <div class="modal" id="checkout-modal">
+        <div class="modal-content checkout-modal-content">
+            <button class="modal-close" id="checkout-close-btn"><i class="bx bx-x"></i></button>
+            <div class="checkout-step" id="checkout-step-form">
+                <h2 class="modal-title">Detalles de Envío y Pago</h2>
+                <form class="checkout-form" id="checkout-form-data">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkout-name" class="form-label">Nombre</label>
+                            <input type="text" id="checkout-name" class="form-input" required placeholder="Sofía Alarcón">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-phone" class="form-label">Teléfono</label>
+                            <input type="tel" id="checkout-phone" class="form-input" required placeholder="+56 9 1234 5678">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-address" class="form-label">Dirección de Entrega</label>
+                        <input type="text" id="checkout-address" class="form-input" required placeholder="Av. Providencia 1234, Depto 402">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="checkout-city" class="form-label">Ciudad</label>
+                            <input type="text" id="checkout-city" class="form-input" required placeholder="Santiago">
+                        </div>
+                        <div class="form-group">
+                            <label for="checkout-zip" class="form-label">Código Postal</label>
+                            <input type="text" id="checkout-zip" class="form-input" placeholder="7500000">
+                        </div>
+                    </div>
+                    
+                    <h3 class="payment-section-title">Método de Pago (Simulación)</h3>
+                    <div class="payment-selection">
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="card" checked>
+                            <span class="payment-radio-custom"></span>
+                            <span class="payment-text"><i class="bx bx-credit-card"></i> Tarjeta de Crédito/Débito</span>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="transfer">
+                            <span class="payment-radio-custom"></span>
+                            <span class="payment-text"><i class="bx bx-transfer"></i> Transferencia Bancaria Directa</span>
+                        </label>
+                    </div>
+
+                    <div class="card-details-fields" id="card-fields">
+                        <div class="form-group">
+                            <label for="card-num" class="form-label">Número de Tarjeta</label>
+                            <input type="text" id="card-num" class="form-input" placeholder="4532 •••• •••• 8824" pattern="[0-9]{16}">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="card-exp" class="form-label">Vencimiento</label>
+                                <input type="text" id="card-exp" class="form-input" placeholder="MM/AA">
+                            </div>
+                            <div class="form-group">
+                                <label for="card-cvc" class="form-label">CVV</label>
+                                <input type="password" id="card-cvc" class="form-input" placeholder="•••">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-pay-now">Pagar e Iniciar Pedido</button>
+                </form>
+            </div>
+            
+            <div class="checkout-step hidden" id="checkout-step-success">
+                <div class="success-icon-wrapper">
+                    <i class="bx bx-check-circle success-icon"></i>
+                </div>
+                <h2 class="modal-title success-title">¡Pedido Confirmado!</h2>
+                <p class="success-message">
+                    Muchas gracias por tu compra. Hemos recibido tu pedido y las manos artesanas ya están preparando tu paquete. 
+                </p>
+                <div class="order-summary-box">
+                    <span class="order-summary-id">Pedido: #BF-2026-8941</span>
+                    <span class="order-summary-total">Total pagado: <strong id="success-total-val">$0.00</strong></span>
+                </div>
+                <p class="success-note">
+                    Te hemos enviado un correo con el recibo y los detalles de seguimiento de tu envío ecológico.
+                </p>
+                <button class="btn btn-primary btn-block" id="success-done-btn">Volver a la Tienda</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+</html>
