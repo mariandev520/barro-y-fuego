@@ -1116,6 +1116,21 @@ select.form-input {
     }
 }
 
+.footer-admin-link {
+    color: rgba(255, 255, 255, 0.4);
+    transition: color 0.3s ease;
+    font-weight: var(--font-medium);
+}
+
+.footer-admin-link:hover {
+    color: var(--first-color-light);
+}
+
+.footer-admin-link i {
+    vertical-align: middle;
+    margin-right: 2px;
+}
+
 /* ==================== CARRITO LATERAL (SIDEBAR) ==================== */
 .cart-sidebar {
     position: fixed;

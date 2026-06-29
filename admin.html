@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración | Barro & Fuego</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Inline styles specifically to override/extend dashboard layout if needed -->
+    <style>
+        /* Admin dashboard specific layout styles */
+        body {
+            background-color: #f7f5f2;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .admin-layout {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: 260px;
+            background-color: var(--title-color);
+            color: #fff;
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            row-gap: 2.5rem;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+        }
+
+        .admin-logo {
+            font-family: var(--title-font);
+            font-size: 1.3rem;
+            font-weight: var(--font-bold);
+            color: #fff;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 1rem;
+        }
+
+        .admin-logo span {
+            color: var(--first-color);
+        }
+
+        .admin-menu {
+            display: flex;
+            flex-direction: column;
+            row-gap: 0.5rem;
+        }
+
+        .admin-menu-link {
+            display: flex;
+            align-items: center;
+            column-gap: 1rem;
+            padding: 1rem 1.25rem;
+            border-radius: var(--border-radius-sm);
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: var(--font-medium);
+            font-size: var(--small-font-size);
+            transition: all 0.3s ease;
+        }
+
+        .admin-menu-link:hover, .admin-menu-link.active {
+            color: #fff;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid var(--first-color);
+            padding-left: calc(1.25rem - 3px);
+        }
+
+        .admin-sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1.5rem;
+        }
+
+        .admin-connection-status {
+            display: flex;
+            align-items: center;
+            column-gap: 0.5rem;
+            font-size: var(--smaller-font-size);
+            color: var(--accent-olive);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-olive);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px var(--accent-olive);
+        }
+
+        /* Main Panel Area */
+        .admin-main {
+            margin-left: 260px;
+            flex-grow: 1;
+            padding: 2.5rem;
+            max-width: 1200px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .admin-title {
+            font-family: var(--body-font);
+            font-size: var(--h1-font-size);
+            font-weight: var(--font-bold);
+            color: var(--title-color);
+        }
+
+        .admin-panel-card {
+            background-color: var(--container-color);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .admin-card-title {
+            font-size: var(--h3-font-size);
+            font-weight: var(--font-semi-bold);
+            color: var(--title-color);
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            column-gap: 0.5rem;
+        }
+
+        .admin-card-title i {
+            color: var(--first-color);
+            font-size: 1.25rem;
+        }
+
+        /* Tabs Switching */
+        .admin-tab-content {
+            display: none;
+        }
+
+        .admin-tab-content.active {
+            display: block;
+        }
+
+        /* Stats Cards */
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background-color: var(--container-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-md);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            column-gap: 1.25rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            background-color: var(--bg-secondary);
+            color: var(--first-color);
+            border-radius: var(--border-radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+        }
+
+        .stat-value {
+            font-family: var(--body-font);
+            font-size: 1.5rem;
+            font-weight: var(--font-bold);
+            color: var(--title-color);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: var(--smaller-font-size);
+            color: var(--text-color-light);
+            margin-top: 0.25rem;
+        }
+
+        /* Products Table Dashboard */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 1rem;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: var(--small-font-size);
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+
+        .admin-table th {
+            font-weight: var(--font-semi-bold);
+            color: var(--title-color);
+            background-color: var(--bg-secondary);
+            text-transform: uppercase;
+            font-size: var(--smaller-font-size);
+            letter-spacing: 0.5px;
+        }
+
+        .admin-table tr:hover {
+            background-color: #faf9f6;
+        }
+
+        .table-product-img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: var(--border-radius-sm);
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-secondary);
+        }
+
+        .table-product-title {
+            font-weight: var(--font-semi-bold);
+            color: var(--title-color);
+        }
+
+        .table-product-cat {
+            background-color: var(--bg-secondary);
+            color: var(--text-color);
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            font-size: var(--smaller-font-size);
+            text-transform: uppercase;
+        }
+
+        .table-product-price {
+            font-weight: var(--font-bold);
+            color: var(--first-color);
+        }
+
+        .table-actions {
+            display: flex;
+            column-gap: 0.5rem;
+        }
+
+        .btn-table-action {
+            padding: 0.5rem;
+            border-radius: var(--border-radius-sm);
+            font-size: 1.1rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit {
+            color: var(--text-color-light);
+        }
+
+        .btn-edit:hover {
+            color: var(--first-color);
+            background-color: var(--first-color-light);
+        }
+
+        .btn-delete {
+            color: var(--text-color-light);
+        }
+
+        .btn-delete:hover {
+            color: #d9534f;
+            background-color: #fcebeb;
+        }
+
+        /* Form styling extensions */
+        .admin-form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .admin-form-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .admin-form-sec-title {
+            font-size: var(--small-font-size);
+            font-weight: var(--font-bold);
+            color: var(--first-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.25rem;
+        }
+
+        /* JSON actions */
+        .backup-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .file-upload-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .file-upload-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        /* Modal Extensions for Admin */
+        .admin-modal-content {
+            max-width: 700px;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 992px) {
+            .admin-sidebar {
+                width: 70px;
+                padding: 2rem 0.5rem;
+                align-items: center;
+            }
+            .admin-logo {
+                font-size: 1.5rem;
+                border: none;
+                padding: 0;
+                text-align: center;
+                width: 100%;
+            }
+            .admin-logo span {
+                display: none;
+            }
+            .admin-menu-link span, .admin-connection-status span {
+                display: none;
+            }
+            .admin-menu-link {
+                justify-content: center;
+                padding: 0.75rem;
+            }
+            .admin-main {
+                margin-left: 70px;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="admin-layout">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <span>B</span>&<span>F</span> Admin
+            </div>
+            
+            <nav class="admin-menu">
+                <a href="#" class="admin-menu-link active" data-tab="dashboard">
+                    <i class="bx bx-grid-alt nav-icon"></i>
+                    <span>Resumen</span>
+                </a>
+                <a href="#" class="admin-menu-link" data-tab="texts">
+                    <i class="bx bx-edit nav-icon"></i>
+                    <span>Editar Textos</span>
+                </a>
+                <a href="#" class="admin-menu-link" data-tab="products">
+                    <i class="bx bx-package nav-icon"></i>
+                    <span>Catálogo Tienda</span>
+                </a>
+                <a href="#" class="admin-menu-link" data-tab="backup">
+                    <i class="bx bx-data nav-icon"></i>
+                    <span>Copias de Respaldo</span>
+                </a>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a href="index.html" class="admin-menu-link" style="margin-bottom: 1rem; border-left: none; padding-left: 1.25rem;">
+                    <i class="bx bx-arrow-back nav-icon"></i>
+                    <span>Ir a la Tienda</span>
+                </a>
+                <div class="admin-connection-status">
+                    <span class="status-dot"></span>
+                    <span>Conexión Local</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace Area -->
+        <main class="admin-main">
+            
+            <!-- Dashboard View -->
+            <div class="admin-tab-content active" id="tab-dashboard">
+                <div class="admin-header">
+                    <h1 class="admin-title">Resumen de tu Tienda</h1>
+                </div>
+
+                <div class="admin-stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon-box"><i class="bx bx-package"></i></div>
+                        <div>
+                            <div class="stat-value" id="stats-total-products">0</div>
+                            <div class="stat-label">Productos Creados</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-box"><i class="bx bx-category"></i></div>
+                        <div>
+                            <div class="stat-value" id="stats-total-categories">3</div>
+                            <div class="stat-label">Categorías Activas</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon-box"><i class="bx bx-shopping-bag"></i></div>
+                        <div>
+                            <div class="stat-value" id="stats-simulated-sales">0</div>
+                            <div class="stat-label">Ventas Simuladas</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-panel-card">
+                    <h2 class="admin-card-title"><i class="bx bx-bell"></i> Acciones Rápidas</h2>
+                    <p style="margin-bottom: 1.5rem; font-size: var(--small-font-size);">Bienvenido al Panel de Administración de Barro & Fuego. Utiliza las pestañas del menú lateral para cambiar textos de la web, actualizar precios de tus cerámicas o añadir nuevas colecciones.</p>
+                    <div class="backup-actions">
+                        <button class="btn btn-primary" onclick="switchTab('texts')"><i class="bx bx-edit" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Editar Textos Principales</button>
+                        <button class="btn btn-outline" onclick="openAddProductModal()"><i class="bx bx-plus" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Añadir Producto Cerámico</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit Texts View -->
+            <div class="admin-tab-content" id="tab-texts">
+                <div class="admin-header">
+                    <h1 class="admin-title">Editar Textos de la Web</h1>
+                </div>
+
+                <form class="admin-panel-card" id="form-site-texts">
+                    <h2 class="admin-card-title"><i class="bx bx-align-left"></i> Contenido Escrito</h2>
+                    
+                    <!-- Portada Section Form -->
+                    <div class="admin-form-section">
+                        <h3 class="admin-form-sec-title">1. Sección de Portada (Hero)</h3>
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label for="input-hero-subtitle" class="form-label">Subtítulo de Portada</label>
+                            <input type="text" id="input-hero-subtitle" class="form-input" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label for="input-hero-title" class="form-label">Título Principal (HTML permitido)</label>
+                            <input type="text" id="input-hero-title" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="input-hero-desc" class="form-label">Descripción de Portada</label>
+                            <textarea id="input-hero-desc" cols="30" rows="3" class="form-input form-textarea" required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Nosotros Section Form -->
+                    <div class="admin-form-section">
+                        <h3 class="admin-form-sec-title">2. Sección de Historia (Nosotros)</h3>
+                        <div class="form-row" style="margin-bottom: 1.25rem;">
+                            <div class="form-group">
+                                <label for="input-about-subtitle" class="form-label">Subtítulo de Sección</label>
+                                <input type="text" id="input-about-subtitle" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-about-title" class="form-label">Título de Sección</label>
+                                <input type="text" id="input-about-title" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label for="input-about-desc-1" class="form-label">Párrafo 1 (Presentación)</label>
+                            <textarea id="input-about-desc-1" cols="30" rows="3" class="form-input form-textarea" required></textarea>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label for="input-about-desc-2" class="form-label">Párrafo 2 (Filosofía Wabi-Sabi)</label>
+                            <textarea id="input-about-desc-2" cols="30" rows="3" class="form-input form-textarea" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-about-detail-num-1" class="form-label">Indicador 1 (Dato)</label>
+                                <input type="text" id="input-about-detail-num-1" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-about-detail-text-1" class="form-label">Indicador 1 (Texto descriptivo)</label>
+                                <input type="text" id="input-about-detail-text-1" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-row" style="margin-top: 1.25rem;">
+                            <div class="form-group">
+                                <label for="input-about-detail-num-2" class="form-label">Indicador 2 (Dato)</label>
+                                <input type="text" id="input-about-detail-num-2" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-about-detail-text-2" class="form-label">Indicador 2 (Texto descriptivo)</label>
+                                <input type="text" id="input-about-detail-text-2" class="form-input" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contacto Section Form -->
+                    <div class="admin-form-section">
+                        <h3 class="admin-form-sec-title">3. Sección de Contacto</h3>
+                        <div class="form-group" style="margin-bottom: 1.25rem;">
+                            <label for="input-contact-desc" class="form-label">Descripción de Contacto</label>
+                            <textarea id="input-contact-desc" cols="30" rows="2" class="form-input form-textarea" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="input-contact-email" class="form-label">Correo Electrónico</label>
+                                <input type="email" id="input-contact-email" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="input-contact-hours" class="form-label">Horarios de Atención</label>
+                                <input type="text" id="input-contact-hours" class="form-input" required>
+                            </div>
+                        </div>
+                        <div class="form-group" style="margin-top: 1.25rem;">
+                            <label for="input-contact-address" class="form-label">Dirección física del Taller</label>
+                            <input type="text" id="input-contact-address" class="form-input" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="margin-top: 1rem;"><i class="bx bx-save" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Guardar Todos los Textos</button>
+                </form>
+            </div>
+
+            <!-- Manage Products View -->
+            <div class="admin-tab-content" id="tab-products">
+                <div class="admin-header">
+                    <h1 class="admin-title">Administrar Catálogo de Artículos</h1>
+                    <button class="btn btn-primary" onclick="openAddProductModal()"><i class="bx bx-plus" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Agregar Producto</button>
+                </div>
+
+                <div class="admin-panel-card">
+                    <h2 class="admin-card-title"><i class="bx bx-table"></i> Productos en la Tienda</h2>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Imagen</th>
+                                    <th>Título</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Valoración</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-products-table-body">
+                                <!-- Rendered dynamically by admin.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backup & Restore View -->
+            <div class="admin-tab-content" id="tab-backup">
+                <div class="admin-header">
+                    <h1 class="admin-title">Copias de Seguridad</h1>
+                </div>
+
+                <div class="admin-panel-card">
+                    <h2 class="admin-card-title"><i class="bx bx-cloud-download"></i> Copia de Respaldo JSON</h2>
+                    <p style="font-size: var(--small-font-size); margin-bottom: 1.5rem; color: var(--text-color);">
+                        Exporta toda la base de datos de tu tienda (incluyendo textos editados, nuevos precios e imágenes añadidas) a un archivo en tu ordenador. Puedes volver a importar este archivo en cualquier momento para restaurar la tienda a este estado.
+                    </p>
+                    <div class="backup-actions">
+                        <button class="btn btn-primary" onclick="exportBackup()"><i class="bx bx-download" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Exportar Base de Datos (JSON)</button>
+                        <div class="file-upload-wrapper">
+                            <button class="btn btn-outline"><i class="bx bx-upload" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Importar Base de Datos (JSON)</button>
+                            <input type="file" id="import-file-input" accept=".json">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-panel-card" style="border-color: #ebccd1; background-color: #fdf7f7;">
+                    <h2 class="admin-card-title" style="color: #a94442; border-bottom-color: #ebccd1;"><i class="bx bx-error" style="color: #a94442;"></i> Restablecer Ajustes de Fábrica</h2>
+                    <p style="font-size: var(--small-font-size); margin-bottom: 1.5rem; color: #a94442;">
+                        ¡Atención! Esta acción borrará permanentemente todos los textos personalizados, nuevos productos agregados y cualquier modificación de precio, devolviendo la tienda a sus valores y artículos predeterminados de fábrica.
+                    </p>
+                    <button class="btn" style="background-color: #d9534f; color: #fff;" onclick="resetToDefaultData()"><i class="bx bx-refresh" style="margin-right: 0.5rem; font-size: 1.1rem;"></i> Restablecer Valores Iniciales</button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Product Form Modal (Used for both Add & Edit) -->
+    <div class="modal" id="admin-product-modal">
+        <div class="modal-content admin-modal-content">
+            <button class="modal-close" id="admin-modal-close-btn"><i class="bx bx-x"></i></button>
+            <h2 class="modal-title" id="admin-modal-title">Agregar Nuevo Producto</h2>
+            
+            <form class="contact-form" id="admin-product-form" style="margin-top: 1.5rem;">
+                <input type="hidden" id="form-product-id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-product-title" class="form-label">Nombre del Producto</label>
+                        <input type="text" id="form-product-title" class="form-input" required placeholder="Ej. Cuenco Rustico Kera">
+                    </div>
+                    <div class="form-group">
+                        <label for="form-product-category" class="form-label">Categoría</label>
+                        <select id="form-product-category" class="form-input" required>
+                            <option value="vajilla">Vajilla</option>
+                            <option value="tazas">Tazas & Pocillos</option>
+                            <option value="jarrones">Jarrones & Vasijas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-product-price" class="form-label">Precio ($)</label>
+                        <input type="number" id="form-product-price" class="form-input" step="0.01" min="0" required placeholder="35.00">
+                    </div>
+                    <div class="form-group">
+                        <label for="form-product-image" class="form-label">Ruta de la Imagen</label>
+                        <input type="text" id="form-product-image" class="form-input" required placeholder="assets/decorative-bowl.jpg">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="form-product-desc" class="form-label">Descripción</label>
+                    <textarea id="form-product-desc" cols="30" rows="3" class="form-input form-textarea" required placeholder="Escribe la historia o descripción de cómo se hizo..."></textarea>
+                </div>
+
+                <h3 class="payment-section-title" style="margin: 1.5rem 0 0.75rem; font-size: var(--smaller-font-size);">Especificaciones Técnicas</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-spec-dims" class="form-label">Dimensiones</label>
+                        <input type="text" id="form-spec-dims" class="form-input" required placeholder="Ej. 15cm alto x 10cm diámetro">
+                    </div>
+                    <div class="form-group">
+                        <label for="form-spec-mat" class="form-label">Material de Arcilla</label>
+                        <input type="text" id="form-spec-mat" class="form-input" required placeholder="Ej. Gres refractario moteado">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-spec-finish" class="form-label">Acabado / Esmalte</label>
+                        <input type="text" id="form-spec-finish" class="form-input" placeholder="Ej. Esmalte mate libre de plomo">
+                    </div>
+                    <div class="form-group">
+                        <label for="form-spec-method" class="form-label">Método / Proceso</label>
+                        <input type="text" id="form-spec-method" class="form-input" required placeholder="Ej. Torneado a mano, quemado a 1250°C">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="form-product-rating" class="form-label">Valoración Inicial (1 - 5)</label>
+                        <input type="number" id="form-product-rating" class="form-input" step="0.1" min="1" max="5" value="4.8" required>
+                    </div>
+                    <div class="form-group">
+                        <!-- Empty spacer for row alignment -->
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1rem;" id="admin-form-submit-btn">Guardar Producto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="admin-toast-container"></div>
+
+    <!-- Dashboard Script -->
+    <script src="admin.js"></script>
+</body>
+</html>

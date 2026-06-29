@@ -1,81 +1,109 @@
-/* ==================== PRODUCTOS DATA ==================== */
-const products = [
-    {
-        id: 1,
-        title: "Jarrón Minimalista Kera",
-        price: 45.00,
-        category: "jarrones",
-        image: "assets/vase-minimalist.jpg",
-        rating: 4.8,
-        description: "Un jarrón de líneas orgánicas esculpido a mano en arcilla beige moteada. Su acabado parcialmente esmaltado al fuego revela la textura natural y rugosa del gres en la base, ideal para flores frescas o secas en un ambiente minimalista.",
-        specs: {
-            dimensiones: "18cm alto x 12cm diámetro",
-            material: "Gres de alta temperatura",
-            acabado: "Mate esmerilado arena",
-            proceso: "Torneado a mano, quemado a 1250°C"
-        }
+/* ==================== DATA PREDETERMINADA DEL SITIO ==================== */
+const defaultSiteData = {
+    texts: {
+        heroSubtitle: "Modelado a Mano & Horneado Lento",
+        heroTitle: "Belleza imperfecta, <br>hecha para durar.",
+        heroDescription: "Colecciones exclusivas de cerámica utilitaria y decorativa que celebran el carácter único de la arcilla y el toque humano.",
+        aboutSubtitle: "El Arte del Barro",
+        aboutTitle: "Moldeando el silencio y la tierra",
+        aboutDesc1: "Barro & Fuego nació del deseo de desacelerar nuestro ritmo de vida. En nuestro taller, la prisa no tiene cabida. Cada taza, plato o jarrón se crea mediante técnicas ancestrales de torno y modelado manual.",
+        aboutDesc2: "Creemos en el concepto japonés del <em>Wabi-Sabi</em>: encontrar belleza en la imperfección, la asimetría y el paso del tiempo. Por eso, no hay dos piezas exactamente iguales en nuestro catálogo.",
+        aboutDetailNum1: "1250°C",
+        aboutDetailText1: "Horneado de alta temperatura para mayor resistencia.",
+        aboutDetailNum2: "30+",
+        aboutDetailText2: "Horas de trabajo artesanal invertidas en cada pieza.",
+        contactDescription: "¿Buscas una vajilla completa personalizada para tu restaurante o un regalo especial? Escríbenos y cocreemos algo juntos.",
+        contactEmail: "hola@barroyfuego.com",
+        contactAddress: "Calle de la Arcilla 104, Barrio de los Artesanos",
+        contactHours: "Lun - Vie: 10:00 - 18:00"
     },
-    {
-        id: 2,
-        title: "Juego de Pocillos Rústicos",
-        price: 28.00,
-        category: "tazas",
-        image: "assets/rustic-cups.jpg",
-        rating: 4.9,
-        description: "Juego de dos tazas/pocillos rústicos diseñados para encajar cómodamente en tus manos. Hechos con arcilla rica en hierro para un efecto moteado natural. Esmalte blanco cremoso semi-transparente en el interior y borde marrón tostado.",
-        specs: {
-            dimensiones: "8cm alto x 9cm diámetro (cada una)",
-            capacidad: "320ml aprox.",
-            material: "Arcilla con chamota fina",
-            proceso: "Modelado al torno, doble cochura"
+    products: [
+        {
+            id: 1,
+            title: "Jarrón Minimalista Kera",
+            price: 45.00,
+            category: "jarrones",
+            image: "assets/vase-minimalist.jpg",
+            rating: 4.8,
+            description: "Un jarrón de líneas orgánicas esculpido a mano en arcilla beige moteada. Su acabado parcialmente esmaltado al fuego revela la textura natural y rugosa del gres en la base, ideal para flores frescas o secas en un ambiente minimalista.",
+            specs: {
+                dimensiones: "18cm alto x 12cm diámetro",
+                material: "Gres de alta temperatura",
+                acabado: "Mate esmerilado arena",
+                proceso: "Torneado a mano, quemado a 1250°C"
+            }
+        },
+        {
+            id: 2,
+            title: "Juego de Pocillos Rústicos",
+            price: 28.00,
+            category: "tazas",
+            image: "assets/rustic-cups.jpg",
+            rating: 4.9,
+            description: "Juego de dos tazas/pocillos rústicos diseñados para encajar cómodamente en tus manos. Hechos con arcilla rica en hierro para un efecto moteado natural. Esmalte blanco cremoso semi-transparente en el interior y borde marrón tostado.",
+            specs: {
+                dimensiones: "8cm alto x 9cm diámetro (cada una)",
+                capacidad: "320ml aprox.",
+                material: "Arcilla con chamota fina",
+                proceso: "Modelado al torno, doble cochura"
+            }
+        },
+        {
+            id: 3,
+            title: "Plato de Postre 'Terrenal'",
+            price: 22.00,
+            category: "vajilla",
+            image: "assets/ceramic-plate.jpg",
+            rating: 4.7,
+            description: "Plato de postre o acompañamiento con bordes orgánicos e imperfectos. Cuenta con un esmalte reactivo verde oliva con salpicaduras en tonos tierra, haciendo que cada plato sea una pieza de arte única sobre tu mesa.",
+            specs: {
+                dimensiones: "21cm diámetro",
+                material: "Gres local refinado",
+                acabado: "Brillo reactivo atóxico",
+                proceso: "Plancha manual y pulido al torno"
+            }
+        },
+        {
+            id: 4,
+            title: "Tetera Nórdica 'Fuego'",
+            price: 65.00,
+            category: "vajilla",
+            image: "assets/modern-teapot.jpg",
+            rating: 5.0,
+            description: "Una pieza central única. Tetera de diseño contemporáneo escandinavo con asa integrada. Su acabado exterior en esmalte negro carbón mate contrasta bellamente con su interior liso fácil de limpiar. Incluye filtro de cerámica integrado.",
+            specs: {
+                dimensiones: "14cm alto x 16cm ancho",
+                capacidad: "750ml (3-4 tazas)",
+                material: "Gres refractario de alta resistencia",
+                proceso: "Modelado combinado (torno y ensamble manual)"
+            }
+        },
+        {
+            id: 5,
+            title: "Cuenco Texturizado 'Mar'",
+            price: 38.00,
+            category: "jarrones",
+            image: "assets/decorative-bowl.jpg",
+            rating: 4.6,
+            description: "Un cuenco decorativo de generosas dimensiones con una textura externa estriada y rugosa en arcilla oscura. El interior está cubierto con un esmalte azul turquesa craquelado que emula las aguas cristalinas del mar.",
+            specs: {
+                dimensiones: "12cm alto x 22cm diámetro",
+                material: "Arcilla negra texturizada",
+                acabado: "Craquelado azul de alta fusión",
+                proceso: "Tallado a mano en dureza de cuero"
+            }
         }
-    },
-    {
-        id: 3,
-        title: "Plato de Postre 'Terrenal'",
-        price: 22.00,
-        category: "vajilla",
-        image: "assets/ceramic-plate.jpg",
-        rating: 4.7,
-        description: "Plato de postre o acompañamiento con bordes orgánicos e imperfectos. Cuenta con un esmalte reactivo verde oliva con salpicaduras en tonos tierra, haciendo que cada plato sea una pieza de arte única sobre tu mesa.",
-        specs: {
-            dimensiones: "21cm diámetro",
-            material: "Gres local refinado",
-            acabado: "Brillo reactivo atóxico",
-            proceso: "Plancha manual y pulido al torno"
-        }
-    },
-    {
-        id: 4,
-        title: "Tetera Nórdica 'Fuego'",
-        price: 65.00,
-        category: "vajilla",
-        image: "assets/modern-teapot.jpg",
-        rating: 5.0,
-        description: "Una pieza central única. Tetera de diseño contemporáneo escandinavo con asa integrada. Su acabado exterior en esmalte negro carbón mate contrasta bellamente con su interior liso fácil de limpiar. Incluye filtro de cerámica integrado.",
-        specs: {
-            dimensiones: "14cm alto x 16cm ancho",
-            capacidad: "750ml (3-4 tazas)",
-            material: "Gres refractario de alta resistencia",
-            proceso: "Modelado combinado (torno y ensamble manual)"
-        }
-    },
-    {
-        id: 5,
-        title: "Cuenco Texturizado 'Mar'",
-        price: 38.00,
-        category: "jarrones",
-        image: "assets/decorative-bowl.jpg",
-        rating: 4.6,
-        description: "Un cuenco decorativo de generosas dimensiones con una textura externa estriada y rugosa en arcilla oscura. El interior está cubierto con un esmalte azul turquesa craquelado que emula las aguas cristalinas del mar.",
-        specs: {
-            dimensiones: "12cm alto x 22cm diámetro",
-            material: "Arcilla negra texturizada",
-            acabado: "Craquelado azul de alta fusión",
-            proceso: "Tallado a mano en dureza de cuero"
-        }
-    }
-];
+    ]
+};
+
+// Inicializar almacenamiento local si no existe
+if (!localStorage.getItem("bf_site_data")) {
+    localStorage.setItem("bf_site_data", JSON.stringify(defaultSiteData));
+}
+
+// Cargar estado de la base de datos
+const siteData = JSON.parse(localStorage.getItem("bf_site_data")) || defaultSiteData;
+const products = siteData.products;
 
 /* ==================== ESTADO DEL CARRITO ==================== */
 let cart = JSON.parse(localStorage.getItem("bf_cart")) || [];
@@ -112,11 +140,34 @@ const toastContainer = document.getElementById("toast-container");
 
 /* ==================== INICIALIZACIÓN ==================== */
 document.addEventListener("DOMContentLoaded", () => {
+    loadSiteTexts();
     renderProducts("all");
     updateCartUI();
     setupEventListeners();
     setupNavigation();
 });
+
+/* ==================== CARGAR TEXTOS DINÁMICOS ==================== */
+function loadSiteTexts() {
+    const data = JSON.parse(localStorage.getItem("bf_site_data")) || defaultSiteData;
+    const texts = data.texts;
+
+    if (document.getElementById("hero-subtitle")) document.getElementById("hero-subtitle").innerHTML = texts.heroSubtitle;
+    if (document.getElementById("hero-title")) document.getElementById("hero-title").innerHTML = texts.heroTitle;
+    if (document.getElementById("hero-description")) document.getElementById("hero-description").innerHTML = texts.heroDescription;
+    if (document.getElementById("about-subtitle")) document.getElementById("about-subtitle").innerHTML = texts.aboutSubtitle;
+    if (document.getElementById("about-title")) document.getElementById("about-title").innerHTML = texts.aboutTitle;
+    if (document.getElementById("about-desc-1")) document.getElementById("about-desc-1").innerHTML = texts.aboutDesc1;
+    if (document.getElementById("about-desc-2")) document.getElementById("about-desc-2").innerHTML = texts.aboutDesc2;
+    if (document.getElementById("about-detail-num-1")) document.getElementById("about-detail-num-1").innerHTML = texts.aboutDetailNum1;
+    if (document.getElementById("about-detail-text-1")) document.getElementById("about-detail-text-1").innerHTML = texts.aboutDetailText1;
+    if (document.getElementById("about-detail-num-2")) document.getElementById("about-detail-num-2").innerHTML = texts.aboutDetailNum2;
+    if (document.getElementById("about-detail-text-2")) document.getElementById("about-detail-text-2").innerHTML = texts.aboutDetailText2;
+    if (document.getElementById("contact-description")) document.getElementById("contact-description").innerHTML = texts.contactDescription;
+    if (document.getElementById("contact-email")) document.getElementById("contact-email").innerHTML = texts.contactEmail;
+    if (document.getElementById("contact-address")) document.getElementById("contact-address").innerHTML = texts.contactAddress;
+    if (document.getElementById("contact-hours")) document.getElementById("contact-hours").innerHTML = texts.contactHours;
+}
 
 /* ==================== EVENT LISTENERS GENERALES ==================== */
 function setupEventListeners() {
@@ -575,6 +626,11 @@ function handleCheckoutSubmit(e) {
         // Calcular el total final para la vista de éxito
         const finalTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
         successTotalVal.textContent = `$${finalTotal.toFixed(2)}`;
+
+        // Incrementar contador de ventas simuladas para el dashboard
+        let salesCount = parseInt(localStorage.getItem("bf_simulated_sales_count")) || 0;
+        salesCount++;
+        localStorage.setItem("bf_simulated_sales_count", salesCount);
 
         // Vaciar carrito
         cart = [];
